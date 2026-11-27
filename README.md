@@ -1,10 +1,23 @@
-# BrowserPool 浏览器池 · 给 AI Agent 用的唯一浏览器入口
+# BrowserPool 浏览器池 · 给 AI Agent 的唯一浏览器入口
 
-> One browser pool for your agent. Zero dependencies on Windows.（单文件 PowerShell 实现，零第三方代码）
+[![tests](https://github.com/yysws5566/browser-farm/actions/workflows/ci.yml/badge.svg)](https://github.com/yysws5566/browser-farm/actions/workflows/ci.yml)
+[![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![platform](https://img.shields.io/badge/platform-Windows-10%2F11-0078D6.svg)](#环境要求)
+[![deps](https://img.shields.io/badge/dependencies-0-success.svg)](#环境要求)
+[![needs](https://img.shields.io/badge/needs-Chrome%20%2F%20Edge-4285F4.svg)](#环境要求)
 
-**名称说明 / Naming notice**：本项目与 GitHub 上同名的开源键鼠共享项目 `agentbrowser/agentbrowser`（原 Synergy 分支）**没有任何关系**，也不是 2026 年出现的开源项目 agent-browser.dev 的分支或衍生，不共享代码、商标或维护者；各技能平台上以 `agentbrowser` / `agent-browser` 为名的第三方作品均非本项目。本项目（browser-pool）是一个独立实现的、用于管理本机 Chrome/Edge 实例池的工具。
+> **One browser pool for all your AI agents.** No more browsers stealing your focus, no more logging in N times, no more zombie Chromes eating RAM. Your agents just say the task name — the pool handles ports, logins and recycling. Task routing, per-account login isolation, auto login gate & idle recycle, zero install, zero dependencies on Windows.
 
-一句话：Agent 的所有网页任务共用一个浏览器池——**默认无头不抢焦点、一任务一端口互不干扰、任务路由（重任务独占一台、轻任务落共用、多号按「平台-账号」命名天然隔离）、登录闸门自动认登录页（没登录弹窗等你登、登完自动收回后台）、外部浏览器强制收纳、空闲自动回收**，登录态只有一份、出错能立刻知道，而且你看得见它在浏览器里每一步干了什么。
+**你的 Agent 是不是这样**：一跑网页任务就满屏弹浏览器、抢焦点没法干活；每个技能各扫各的码，登录态要维护 N 份；任务跑挂了没人知道；它说「做完了」，你不知道它到底在页面上点了什么。
+
+**装它**——所有网页任务统一从一个池子起浏览器：**默认无头不抢焦点、一任务一端口互不干扰、任务路由（重任务独占一台、轻任务落共用、多号按「平台-账号」命名天然隔离）、登录闸门自动认登录页（没登录弹窗等你登、登完自动收回后台，扫码一次永久复用）、Agent 自己乱开的浏览器 3 秒强制收纳、空闲自动回收不堆积**，登录态只有一份、出错能立刻知道，而且你看得见它在浏览器里每一步干了什么。
+
+```powershell
+# Agent 接活就一句（自动起浏览器、分配端口、带登录安检）
+powershell -File browser-pool.ps1 farm route 截图巡检 https://example.com/
+#   [OK] 路由：重任务「截图巡检」→ 新建独占实例 端口 9371（headless）
+#     agent 调：http://127.0.0.1:9371
+```
 
 ![面板](docs/panel.png)
 
@@ -256,6 +269,8 @@ browser-pool.ps1 farm recycle sweep      # 立即扫一轮（不等守护）
 本软件与上述项目及其作者、公司无任何隶属或背书关系。详见 `docs/架构.md`。
 
 ## 许可与免责
+
+**名称说明 / Naming notice**：本项目与 GitHub 上同名的开源键鼠共享项目 `agentbrowser/agentbrowser`（原 Synergy 分支）**没有任何关系**，也不是 2026 年出现的开源项目 agent-browser.dev 的分支或衍生，不共享代码、商标或维护者；各技能平台上以 `agentbrowser` / `agent-browser` 为名的第三方作品均非本项目。本项目（browser-farm / BrowserPool）是一个独立实现的、用于管理本机 Chrome/Edge 实例池的工具。
 
 - 代码：MIT（根目录 [`LICENSE`](LICENSE)；skillhub 包内因平台不收独立 LICENSE 文件，全文折入 `免责声明.md` 附录，两处一致）
 - 免责：使用前请读 [`免责声明.md`](免责声明.md)——现状提供、不担保、不担责、合规使用责任在用户。
