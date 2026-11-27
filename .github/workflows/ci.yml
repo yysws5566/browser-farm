@@ -1,0 +1,12 @@
+name: tests
+on:
+  push:
+  pull_request:
+
+jobs:
+  windows-tests:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 全量自检（真起无头 Chrome，约 4 分钟）
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File test.ps1

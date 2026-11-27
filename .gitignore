@@ -1,0 +1,10 @@
+# skillhub 平台元数据（含平台内部 ownerId，不进公开库）
+_meta.json
+
+# 本机工作残留（测试证据日志 / 体检与造景脚本，不进库）
+_r*.log
+_run*.log
+_check-*.ps1
+_gh-demo.ps1
+_gh-demo-body.ps1
+_shot.mjs
