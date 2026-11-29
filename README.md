@@ -7,13 +7,13 @@
 [![needs](https://img.shields.io/badge/needs-Chrome%20%2F%20Edge-4285F4.svg)](#环境要求)
 
 <p align="center">
-  <img src="docs/banner.png" alt="BrowserPool 浏览器池 · 所有网页任务收进一个浏览器池" width="100%">
+  <a href="https://github.com/yysws5566/browser-farm/raw/main/docs/demo.mp4"><img src="docs/banner.png" alt="BrowserPool 浏览器池 · 所有网页任务收进一个浏览器池" width="100%"></a>
 </p>
 
 <p align="center">
-  <video src="https://github.com/yysws5566/browser-farm/raw/main/docs/demo.mp4" controls muted playsinline width="100%"></video>
+  <a href="https://github.com/yysws5566/browser-farm/raw/main/docs/demo.mp4"><b>▶ 点击播放演示视频</b></a>
   <br>
-  <sub>功能示意动画（非录屏），带配音 · <a href="https://github.com/yysws5566/browser-farm/blob/main/docs/demo.mp4">视频打不开就点这里</a></sub>
+  <sub>功能示意动画（非录屏），带配音</sub>
 </p>
 
 > **One browser pool for all your AI agents.** No more browsers stealing your focus, no more logging in N times, no more zombie Chromes eating RAM. Your agents just say the task name — the pool handles ports, logins and recycling. Task routing, per-account login isolation, auto login gate & idle recycle, zero install, zero dependencies on Windows.
