@@ -6,6 +6,16 @@
 [![deps](https://img.shields.io/badge/dependencies-0-success.svg)](#环境要求)
 [![needs](https://img.shields.io/badge/needs-Chrome%20%2F%20Edge-4285F4.svg)](#环境要求)
 
+<p align="center">
+  <img src="docs/banner.png" alt="BrowserPool 浏览器池 · 所有网页任务收进一个浏览器池" width="100%">
+</p>
+
+<p align="center">
+  <video src="https://github.com/yysws5566/browser-farm/raw/main/docs/demo.mp4" controls muted playsinline width="100%"></video>
+  <br>
+  <sub>功能示意动画（非录屏），33 秒 · <a href="https://github.com/yysws5566/browser-farm/blob/main/docs/demo.mp4">视频打不开就点这里</a></sub>
+</p>
+
 > **One browser pool for all your AI agents.** No more browsers stealing your focus, no more logging in N times, no more zombie Chromes eating RAM. Your agents just say the task name — the pool handles ports, logins and recycling. Task routing, per-account login isolation, auto login gate & idle recycle, zero install, zero dependencies on Windows.
 
 **你的 Agent 是不是这样**：一跑网页任务就满屏弹浏览器、抢焦点没法干活；每个技能各扫各的码，登录态要维护 N 份；任务跑挂了没人知道；它说「做完了」，你不知道它到底在页面上点了什么。
